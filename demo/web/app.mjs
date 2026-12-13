@@ -699,9 +699,16 @@ $("convert").onclick = async () => {
 $("advanced").onclick = () => {
   $("advanced").ariaExpanded = $("advanced").ariaExpanded === "true" ? "false" : "true";
 };
+const themeStorageKey = "anyps5.converter.theme";
+try {
+  const savedTheme = localStorage.getItem(themeStorageKey);
+  if (savedTheme === "light" || savedTheme === "dark") document.documentElement.dataset.theme = savedTheme;
+} catch {}
 $("theme").onclick = () => {
-  const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme = dark ? "light" : "dark";
+  const { dataset } = document.documentElement;
+  const dark = dataset.theme ? dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem(themeStorageKey, dataset.theme); } catch {}
 };
 $("locale").onclick = () => {
   const index = locales.findIndex(item => item.code === locale);

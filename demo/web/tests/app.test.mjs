@@ -42,7 +42,7 @@ async function setup(t, name, overrides = {}) {
   }
   const globals = {
     document: {
-      documentElement: { lang: "", dir: "" },
+      documentElement: { lang: "", dir: "", dataset: {} },
       activeElement: null,
       getElementById: get,
       createElement: () => new Element(),
@@ -1752,4 +1752,37 @@ test("changing input does not let its old release request end the new inspection
   get("acknowledge").listeners.get("change")();
   await setImmediate();
   assert.equal(get("convert").disabled, false);
+});
+
+
+test("the theme toggle saves a choice and restores it on the next visit", async t => {
+  const saved = new Map();
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const originalMatchMedia = Object.getOwnPropertyDescriptor(globalThis, "matchMedia");
+  const storage = { getItem: key => saved.get(key), setItem: (key, value) => saved.set(key, value) };
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: storage });
+  Object.defineProperty(globalThis, "matchMedia", { configurable: true, value: query => {
+    assert.equal(query, "(prefers-color-scheme: dark)");
+    return { matches: true };
+  } });
+  t.after(() => {
+    if (originalStorage) Object.defineProperty(globalThis, "localStorage", originalStorage);
+    else delete globalThis.localStorage;
+    if (originalMatchMedia) Object.defineProperty(globalThis, "matchMedia", originalMatchMedia);
+    else delete globalThis.matchMedia;
+  });
+
+  await t.test("first visit follows the system until the toggle is used", async t => {
+    const { get } = await setup(t, "theme-first-visit", { storage });
+    assert.equal(document.documentElement.dataset.theme, undefined);
+    get("theme").onclick();
+    assert.equal(document.documentElement.dataset.theme, "light");
+  });
+  await t.test("a later visit restores the override", async t => {
+    const { get } = await setup(t, "theme-reload", { storage });
+    assert.equal(document.documentElement.dataset.theme, "light");
+    get("theme").onclick();
+    assert.equal(document.documentElement.dataset.theme, "dark");
+    assert.equal(saved.get("anyps5.converter.theme"), "dark");
+  });
 });
