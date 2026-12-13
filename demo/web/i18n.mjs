@@ -1605,7 +1605,19 @@ export function apply(locale) {
 export function current() {
     let saved;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch { saved = null; }
-    return locales.some(item => item.code === saved) ? saved : "en";
+    if (locales.some(item => item.code === saved)) return saved;
+
+    const browser = globalThis.navigator;
+    const preferred = browser?.languages?.length ? browser.languages : [browser?.language];
+    for (const language of preferred) {
+        if (typeof language !== "string") continue;
+        const tag = language.toLowerCase();
+        const primary = tag.split("-")[0];
+        const match = locales.find(item => item.code.toLowerCase() === tag)
+            ?? locales.find(item => item.code.toLowerCase().split("-")[0] === primary);
+        if (match) return match.code;
+    }
+    return "en";
 }
 
 export function set(locale) {

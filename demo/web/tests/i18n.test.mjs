@@ -132,7 +132,8 @@ test("Brazilian Portuguese applies pt-BR left-to-right and persists across reloa
   assert.equal(translate("pt-BR", "unsafeZipPath", { name: "evil.txt" }), "Caminho inseguro no ZIP: evil.txt");
 });
 
-test("a saved locale choice is applied at start", t => {
+test("a saved locale choice takes precedence over the browser", t => {
+  stubGlobal("navigator", { languages: ["es-MX"] }, t);
   const store = new Map([["anyps5.converter.locale", "de"]]);
   stubGlobal("localStorage", { getItem: key => store.get(key) ?? null, setItem: (key, value) => { store.set(key, value); } }, t);
   const fakeDocument = stubDocument([]);
@@ -143,9 +144,25 @@ test("a saved locale choice is applied at start", t => {
   assert.equal(fakeDocument.documentElement.lang, "de");
 });
 
-test("without a saved choice the default locale is English", t => {
-  stubGlobal("localStorage", { getItem: () => null, setItem: () => {} }, t);
-  assert.equal(current(), "en");
+for (const [browser, expected] of [
+  [{ languages: ["ja-JP", "es-MX", "de"] }, "es"],
+  [{ languages: ["PT-br", "en"] }, "pt-BR"],
+  [{ languages: ["pt-PT"] }, "pt-BR"],
+  [{ languages: [], language: "ar-EG" }, "ar"],
+  [{ languages: ["ja-JP", "ko-KR"] }, "en"],
+  [undefined, "en"]
+]) {
+  test(`browser preference ${JSON.stringify(browser)} selects ${expected} without a saved choice`, t => {
+    stubGlobal("navigator", browser, t);
+    stubGlobal("localStorage", { getItem: () => null }, t);
+    assert.equal(current(), expected);
+  });
+}
+
+test("the browser preference works when local storage is unavailable", t => {
+  stubGlobal("navigator", { languages: ["fr-CA"] }, t);
+  stubGlobal("localStorage", { getItem() { throw new Error("Storage unavailable"); } }, t);
+  assert.equal(current(), "fr");
 });
 
 test("set() persists the locale to localStorage and applies it", t => {
