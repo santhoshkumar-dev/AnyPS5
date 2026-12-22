@@ -14,6 +14,7 @@
 #include "ErrorName.hpp"
 #include "Invariant.hpp"
 #include "CaseProperties.hpp"
+#include "CharacterIteratorBounds.hpp"
 #include "Iterator.hpp"
 #include "CharacterIteratorObject.hpp"
 #include "LocaleSyntax.hpp"
