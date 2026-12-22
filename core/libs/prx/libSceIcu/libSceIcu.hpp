@@ -15,6 +15,7 @@
 #include "Invariant.hpp"
 #include "CaseProperties.hpp"
 #include "Iterator.hpp"
+#include "BytesDictionaryMatcherObject.hpp"
 #include "CharacterIteratorObject.hpp"
 #include "LocaleSyntax.hpp"
 #include "prx/libSceIcu/include/InventoryDispatch.hpp"

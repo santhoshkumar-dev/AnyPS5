@@ -520,7 +520,6 @@ int APS5_VABI _ZN6icu_6823StringCharacterIteratoraSERKS0__nid_postfix();
 int APS5_VABI _ZNK6icu_6819FilteredNormalizer219getRawDecompositionEiRNS_13UnicodeStringE_nid_postfix();
 int APS5_VABI _ZN6icu_6812ByteSinkUtil23appendNonEmptyUnchangedEPKhiRNS_8ByteSinkEjPNS_5EditsE_nid_postfix();
 int APS5_VABI _ZN6icu_6810UCharsTrie10branchNextEPKDsii_nid_postfix();
-int APS5_VABI _ZNK6icu_6822BytesDictionaryMatcher7getTypeEv_nid_postfix();
 int APS5_VABI _ZNK6icu_6815Normalizer2Impl16getCanonStartSetEiRNS_10UnicodeSetE_nid_postfix();
 int APS5_VABI _ZN6icu_685Edits8Iterator31sourceIndexFromDestinationIndexEiR10UErrorCode_nid_postfix();
 int APS5_VABI _ZNK6icu_6810Normalizer8hashCodeEv_nid_postfix();
@@ -876,7 +875,6 @@ int APS5_VABI _ZNK6icu_685Edits8Iterator8toStringERNS_13UnicodeStringE_nid_postf
 int APS5_VABI _ZNK6icu_685Edits8Iterator11sourceIndexEv_nid_postfix();
 int APS5_VABI _ZN6icu_6810ICUService15registerFactoryEPNS_17ICUServiceFactoryER10UErrorCode_nid_postfix();
 std::int32_t APS5_VABI uprv_compareASCIIPropertyNames_nid_postfix(const char* name1, const char* name2);
-int APS5_VABI _ZNK6icu_6822BytesDictionaryMatcher9transformEi_nid_postfix();
 int APS5_VABI ucnv_getPlatform_nid_postfix();
 int APS5_VABI sceIcuLegacyUnknown_Wf5woiuN9RU_nid_no_patch();
 int APS5_VABI sceIcuLegacyUnknown_WhxoT9o30p8_nid_no_patch();
