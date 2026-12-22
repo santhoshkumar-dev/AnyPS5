@@ -1241,10 +1241,6 @@ int APS5_VABI _ZN6icu_689UVector329removeAllERKS0__nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZNK6icu_686Locale13isRightToLeftEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI _ZNK6icu_6813UnicodeString11moveIndex32Eii_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -1758,10 +1754,6 @@ int APS5_VABI utext_openReplaceable_nid_postfix() {
 }
 
 int APS5_VABI ucurr_getRoundingIncrementForUsage_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_686Locale7isBogusEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 

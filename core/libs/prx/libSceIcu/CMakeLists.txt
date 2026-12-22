@@ -1286,6 +1286,21 @@ if(BUILD_TESTING)
     endif()
 endif()
 
+target_sources(libSceIcu PRIVATE LocaleState.cpp)
+
+if(BUILD_TESTING)
+    add_test_executable(guest_icu_locale_state_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/LocaleState.cpp)
+    target_include_directories(guest_icu_locale_state_tests PRIVATE ${LIBS_INCLUDE_DIR})
+    target_link_libraries(guest_icu_locale_state_tests PRIVATE libSceIcu libc)
+    configure_windows_unwind(guest_icu_locale_state_tests)
+    add_test(NAME guest_icu_locale_state COMMAND guest_icu_locale_state_tests)
+    set_tests_properties(guest_icu_locale_state PROPERTIES TIMEOUT 20)
+    if(WIN32)
+        set_tests_properties(guest_icu_locale_state PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceIcu>")
+    endif()
+endif()
+
 target_sources(libSceIcu PRIVATE RightToLeft.cpp)
 
 if(BUILD_TESTING)
