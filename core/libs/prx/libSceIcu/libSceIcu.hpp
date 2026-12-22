@@ -38,6 +38,7 @@
 #include "Space.hpp"
 #include "LocaleMap.hpp"
 #include "LocaleInstance.hpp"
+#include "LocaleBasedObject.hpp"
 #include "LocaleBuilder.hpp"
 #include "Unescape.hpp"
 #include "Properties.hpp"
