@@ -313,7 +313,6 @@ int APS5_VABI _ZN6icu_6822UCharCharacterIterator4nextEv_nid_postfix();
 int APS5_VABI sceIcuLegacyUnknown_9PSkXP76LW4_nid_no_patch();
 int APS5_VABI sceIcuLegacyUnknown_9PVNcvBLDwM_nid_no_patch();
 int APS5_VABI _ZN6icu_6816ICULocaleServiceD2Ev_nid_postfix();
-int APS5_VABI _ZN6icu_6810UnicodeSet18applyPropertyAliasERKNS_13UnicodeStringES3_R10UErrorCode_nid_postfix();
 int APS5_VABI _ZNK6icu_6815Normalizer2Impl7makeFCDEPKDsS2_PNS_16ReorderingBufferER10UErrorCode_nid_postfix();
 int APS5_VABI _ZNK6icu_6815MaybeStackArrayIcLi40EEixEl_nid_postfix();
 int APS5_VABI _ZNK6icu_6813UnicodeString7extractEiiRS0__nid_postfix();
@@ -421,7 +420,6 @@ int APS5_VABI _ZN6icu_6822RuleBasedBreakIterator9adoptTextEPNS_17CharacterIterat
 int APS5_VABI sceIcuLegacyUnknown_DQwurb1sT0M_nid_no_patch();
 int APS5_VABI sceIcuLegacyUnknown_DRijPfVa8KE_nid_no_patch();
 int APS5_VABI _ZN6icu_6813ParsePositionD1Ev_nid_postfix();
-int APS5_VABI _ZN6icu_6810UnicodeSet12applyPatternERKNS_13UnicodeStringER10UErrorCode_nid_postfix();
 int APS5_VABI utext_openReplaceable_nid_postfix();
 int APS5_VABI ucurr_getRoundingIncrementForUsage_nid_postfix();
 int APS5_VABI _ZNK6icu_686Locale7isBogusEv_nid_postfix();
@@ -724,7 +722,6 @@ int APS5_VABI _ZN6icu_6812ResourceSinkD1Ev_nid_postfix();
 int APS5_VABI _ZNK6icu_6817CharacterIterator10startIndexEv_nid_postfix();
 int APS5_VABI _ZN6icu_6813UnicodeString6appendEDs_nid_postfix();
 void APS5_VABI ulocimp_getKeywordValue_nid_postfix(const char*, const char*, Icu::LocaleByteSink*, std::int32_t*);
-int APS5_VABI _ZN6icu_6810UnicodeSetC2ERKNS_13UnicodeStringER10UErrorCode_nid_postfix();
 int APS5_VABI _ZN6icu_6813EventListenerD0Ev_nid_postfix();
 int APS5_VABI _ZN6icu_6813SimpleFactoryD1Ev_nid_postfix();
 int APS5_VABI sceIcuLegacyUnknown_Q4SpxJlEPFs_nid_no_patch();
@@ -1392,7 +1389,6 @@ std::int32_t APS5_VABI uloc_getDisplayKeywordValue_nid_postfix(
 std::int32_t APS5_VABI ures_countArrayItems_nid_postfix(
     const UResourceBundle* resourceBundle, const char* resourceKey, std::int32_t* status);
 int APS5_VABI _ZN6icu_6811ReplaceableD2Ev_nid_postfix();
-int APS5_VABI _ZN6icu_6810UnicodeSetC1ERKNS_13UnicodeStringER10UErrorCode_nid_postfix();
 int APS5_VABI _ZN6icu_6811LocaleBasedC2EPcS1__nid_postfix();
 int APS5_VABI _ZN6icu_6812ByteSinkUtil12appendChangeEiPKDsiRNS_8ByteSinkEPNS_5EditsER10UErrorCode_nid_postfix();
 void APS5_VABI uprv_dl_close_nid_postfix(void* libHandle, std::int32_t* status);

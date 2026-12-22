@@ -842,6 +842,61 @@ void Filtering() {
     _ZN6icu_6810UnicodeSetD1Ev_nid_postfix(target.get());
 }
 
+void Patterns() {
+    constexpr std::int32_t MalformedSet = 65538;
+    constexpr std::int32_t NoWritePermission = 30;
+    SetMemory memory;
+    std::int32_t error = Success;
+    const StringMemory letters(u" [a-c {xy} \\u0041 [[e-h]&[g-z]]] ");
+    _ZN6icu_6810UnicodeSetC1ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(memory.get(), letters.get(), &error);
+    ExpectInt(error, Success, "pattern constructor status");
+    Expect(RangesOf(memory.get()) == Ranges{{0x41, 0x41}, {0x61, 0x63}, {0x67, 0x68}}, "pattern constructor ranges");
+    ExpectInt(_ZNK6icu_6810UnicodeSet11stringsSizeEv_nid_postfix(memory.get()), 1, "pattern constructor strings");
+    Expect(memory.CanaryIntact(), "the pattern constructor stays inside the object");
+
+    const auto apply = &_ZN6icu_6810UnicodeSet12applyPatternERKNS_13UnicodeStringER10UErrorCode_nid_postfix;
+    const StringMemory script(u"[[:Greek:]&\\p{Lu}]");
+    Expect(apply(memory.get(), script.get(), &error) == memory.get(), "applyPattern returns the guest set");
+    ExpectInt(error, Success, "applyPattern status");
+    ExpectInt(_ZNK6icu_6810UnicodeSet8containsEi_nid_postfix(memory.get(), 0x391), 1, "an uppercase Greek letter");
+    ExpectInt(_ZNK6icu_6810UnicodeSet8containsEi_nid_postfix(memory.get(), 0x3b1), 0, "a lowercase Greek letter");
+    const StringMemory open(u"[a-");
+    apply(memory.get(), open.get(), &error);
+    ExpectInt(error, MalformedSet, "an unterminated pattern");
+    const StringMemory digits(u"[0-9]");
+    apply(memory.get(), digits.get(), &error);
+    ExpectInt(error, MalformedSet, "a failing status is kept");
+    error = Success;
+    const StringMemory trailing(u"[0-9]x");
+    apply(memory.get(), trailing.get(), &error);
+    ExpectInt(error, IllegalArgument, "text after the pattern");
+    error = Success;
+    apply(memory.get(), digits.get(), &error);
+    Expect(error == Success && RangesOf(memory.get()) == Ranges{{0x30, 0x39}}, "applyPattern replaces the contents");
+
+    const auto alias = &_ZN6icu_6810UnicodeSet18applyPropertyAliasERKNS_13UnicodeStringES3_R10UErrorCode_nid_postfix;
+    const StringMemory property(u"ASCII_Hex_Digit"), yes(u"Yes"), unknown(u"NoSuchProperty");
+    Expect(alias(memory.get(), property.get(), yes.get(), &error) == memory.get(), "applyPropertyAlias returns the guest set");
+    Expect(error == Success && RangesOf(memory.get()) == Ranges{{0x30, 0x39}, {0x41, 0x46}, {0x61, 0x66}}, "applyPropertyAlias ranges");
+    alias(memory.get(), unknown.get(), yes.get(), &error);
+    ExpectInt(error, IllegalArgument, "an unknown property name");
+
+    error = Success;
+    _ZN6icu_6810UnicodeSet6freezeEv_nid_postfix(memory.get());
+    apply(memory.get(), letters.get(), &error);
+    ExpectInt(error, NoWritePermission, "a frozen set refuses a pattern");
+    error = Success;
+    alias(memory.get(), property.get(), yes.get(), &error);
+    ExpectInt(error, Success, "a frozen set ignores a property");
+    Expect(Rejects([&] { apply(memory.get(), letters.get(), nullptr); }), "a null status is rejected");
+    _ZN6icu_6810UnicodeSetD1Ev_nid_postfix(memory.get());
+
+    error = MalformedSet;
+    _ZN6icu_6810UnicodeSetC2ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(memory.get(), digits.get(), &error);
+    Expect(error == MalformedSet && RangesOf(memory.get()).empty(), "a failing status constructs an empty set");
+    _ZN6icu_6810UnicodeSetD1Ev_nid_postfix(memory.get());
+}
+
 void IntPropertyValues() {
     using Apply = USet* (APS5_VABI*)(USet*, std::int32_t, std::int32_t, std::int32_t*);
     const Apply apply = &_ZN6icu_6810UnicodeSet21applyIntPropertyValueE9UPropertyiR10UErrorCode_nid_postfix;
@@ -898,6 +953,7 @@ int main() {
     Matching();
     ListOperations();
     Filtering();
+    Patterns();
     IntPropertyValues();
     ExpectInt(liveAllocations, 0, "every object from uprv_malloc is released");
     std::puts("guest ICU UnicodeSet object tests passed");

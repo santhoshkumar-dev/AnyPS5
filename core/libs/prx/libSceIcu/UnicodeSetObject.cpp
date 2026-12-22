@@ -896,6 +896,34 @@ std::int8_t APS5_VABI _ZN6icu_6810UnicodeSet24resemblesPropertyPatternERKNS_13Un
     return std::int64_t{pos} + 5 <= pattern.length() && PropertyOpen(pattern, pos);
 }
 
+void APS5_VABI _ZN6icu_6810UnicodeSetC2ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void* self, const void* pattern, std::int32_t* error) {
+    Status status(error, __func__);
+    Construct(self, std::make_unique<icu::UnicodeSet>(ReadString(pattern), status.Native()));
+    status.Store();
+}
+
+void APS5_VABI _ZN6icu_6810UnicodeSetC1ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void* self, const void* pattern, std::int32_t* error) {
+    _ZN6icu_6810UnicodeSetC2ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(self, pattern, error);
+}
+
+void* APS5_VABI _ZN6icu_6810UnicodeSet12applyPatternERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void* self, const void* pattern, std::int32_t* error) {
+    Status status(error, __func__);
+    const auto text = ReadString(pattern);
+    Mutate(self, [&](icu::UnicodeSet& set) { set.applyPattern(text, status.Native()); });
+    status.Store();
+    return self;
+}
+
+void* APS5_VABI _ZN6icu_6810UnicodeSet18applyPropertyAliasERKNS_13UnicodeStringES3_R10UErrorCode_nid_postfix(void* self, const void* property, const void* value,
+                                                                                               std::int32_t* error) {
+    Status status(error, __func__);
+    const auto name = ReadString(property);
+    const auto text = ReadString(value);
+    Mutate(self, [&](icu::UnicodeSet& set) { set.applyPropertyAlias(name, text, status.Native()); });
+    status.Store();
+    return self;
+}
+
 void* APS5_VABI _ZN6icu_6810UnicodeSet3setEii_nid_postfix(void* self, std::int32_t start, std::int32_t end) {
     return Mutate(self, [start, end](icu::UnicodeSet& set) { set.set(start, end); });
 }

@@ -59,6 +59,10 @@ std::int32_t APS5_VABI _ZN6icu_6810UnicodeSet11getSingleCPERKNS_13UnicodeStringE
 std::int32_t APS5_VABI _ZN6icu_6810UnicodeSet12nextCapacityEi_nid_postfix(std::int32_t);
 std::int8_t APS5_VABI _ZN6icu_6810UnicodeSet16resemblesPatternERKNS_13UnicodeStringEi_nid_postfix(const void*, std::int32_t);
 std::int8_t APS5_VABI _ZN6icu_6810UnicodeSet24resemblesPropertyPatternERKNS_13UnicodeStringEi_nid_postfix(const void*, std::int32_t);
+void APS5_VABI _ZN6icu_6810UnicodeSetC2ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void*, const void*, std::int32_t*);
+void APS5_VABI _ZN6icu_6810UnicodeSetC1ERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void*, const void*, std::int32_t*);
+void* APS5_VABI _ZN6icu_6810UnicodeSet12applyPatternERKNS_13UnicodeStringER10UErrorCode_nid_postfix(void*, const void*, std::int32_t*);
+void* APS5_VABI _ZN6icu_6810UnicodeSet18applyPropertyAliasERKNS_13UnicodeStringES3_R10UErrorCode_nid_postfix(void*, const void*, const void*, std::int32_t*);
 void* APS5_VABI _ZN6icu_6810UnicodeSet3setEii_nid_postfix(void*, std::int32_t, std::int32_t);
 void* APS5_VABI _ZN6icu_6810UnicodeSet3addEi_nid_postfix(void*, std::int32_t);
 void* APS5_VABI _ZN6icu_6810UnicodeSet3addEii_nid_postfix(void*, std::int32_t, std::int32_t);
