@@ -128,10 +128,6 @@ int APS5_VABI _ZN6icu_6813EventListenerD2Ev_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZN6icu_6816ReorderingBufferC1ERKNS_15Normalizer2ImplERNS_13UnicodeStringE_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI _ZN6icu_6816ICULocaleServiceC2Ev_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -1657,10 +1653,6 @@ int APS5_VABI _ZN6icu_6813UnicodeStringC2EPDsii_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZNK6icu_6816ReorderingBuffer7isEmptyEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI _ZN6icu_6813UnicodeStringC2EPKcS2__nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -1893,10 +1885,6 @@ int APS5_VABI _ZNK6icu_6810UnicodeSet12containsSomeERKS0__nid_postfix() {
 }
 
 int APS5_VABI _ZNK6icu_6810CharString6lengthEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_6816ReorderingBuffer9getLastCCEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
@@ -2501,10 +2489,6 @@ int APS5_VABI ucln_registerCleanup_nid_postfix() {
 }
 
 int APS5_VABI _ZN6icu_6817CharacterIterator12firstPostIncEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_6816ReorderingBuffer6lengthEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
@@ -4310,10 +4294,6 @@ int APS5_VABI _ZNK6icu_6813UnicodeString10unescapeAtERi_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZN6icu_6816ReorderingBufferC2ERKNS_15Normalizer2ImplERNS_13UnicodeStringE_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI _ZN6icu_6810NormalizerC2ERKNS_13UnicodeStringE18UNormalizationMode_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5387,10 +5367,6 @@ int APS5_VABI _ZNK6icu_6815Normalizer2Impl21isDecompNoAlgorithmicEt_nid_postfix(
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZN6icu_6816ReorderingBuffer11setIteratorEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI ucnv_getInvalidChars_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -5906,10 +5882,6 @@ int APS5_VABI sceIcuLegacyUnknown_tLuHMUUGAbU_nid_no_patch() {
 APS5_EXPORT("tLuHMUUGAbU", sceIcuLegacyUnknown_tLuHMUUGAbU_nid_no_patch);
 
 int APS5_VABI utrace_vformat_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZN6icu_6816ReorderingBuffer18setReorderingLimitEPDs_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 

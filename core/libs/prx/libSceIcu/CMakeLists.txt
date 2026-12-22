@@ -172,6 +172,21 @@ target_sources(libSceIcu PRIVATE Normalizer2ImplQueries.cpp)
 target_sources(libSceIcu PRIVATE FilteredNormalizerChecks.cpp)
 target_sources(libSceIcu PRIVATE Normalizer2Factories.cpp)
 target_sources(libSceIcu PRIVATE Normalizer2ImplSpans.cpp)
+target_sources(libSceIcu PRIVATE ReorderingBufferObject.cpp)
+
+if(BUILD_TESTING)
+    add_test_executable(guest_icu_reordering_buffer_object_tests ${CMAKE_CURRENT_SOURCE_DIR}/tests/ReorderingBufferObject.cpp)
+    target_include_directories(guest_icu_reordering_buffer_object_tests PRIVATE ${LIBS_INCLUDE_DIR})
+    target_link_libraries(guest_icu_reordering_buffer_object_tests PRIVATE libSceIcu libc)
+    configure_windows_unwind(guest_icu_reordering_buffer_object_tests)
+    add_test(NAME guest_icu_reordering_buffer_object COMMAND guest_icu_reordering_buffer_object_tests)
+    set_tests_properties(guest_icu_reordering_buffer_object PROPERTIES TIMEOUT 20)
+    if(WIN32)
+        set_tests_properties(guest_icu_reordering_buffer_object PROPERTIES ENVIRONMENT_MODIFICATION
+            "PATH=path_list_prepend:$<TARGET_FILE_DIR:libSceIcu>")
+    endif()
+endif()
+
 target_sources(libSceIcu PRIVATE NormalizerObject.cpp)
 
 if(BUILD_TESTING)

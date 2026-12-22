@@ -25,6 +25,7 @@
 #include "HashTable.hpp"
 #include "Version.hpp"
 #include "RecoveredInventory.hpp"
+#include "ReorderingBufferObject.hpp"
 #include "ConverterCallbacks.hpp"
 #include "CString.hpp"
 #include "prx/libSceIcu/include/Availability.hpp"
