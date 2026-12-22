@@ -84,5 +84,6 @@
 #include "RecoveredSignatures.hpp"
 #include "Copy.hpp"
 #include "UtfConversions.hpp"
+#include "CharStringObject.hpp"
 #include "ConverterFileSeparator.hpp"
 #include "CanonicalIteratorObject.hpp"
