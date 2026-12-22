@@ -1550,10 +1550,6 @@ int APS5_VABI _ZN6icu_6822SimpleLocaleKeyFactoryD2Ev_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
-int APS5_VABI _ZNK6icu_6810UnicodeSet6toUSetEv_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI _ZN6icu_689UVector32D0Ev_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -1885,10 +1881,6 @@ int APS5_VABI _ZNK6icu_6815Normalizer2Impl13addCompositesEPKtRNS_10UnicodeSetE_n
 }
 
 int APS5_VABI _ZNK6icu_6816ICULocaleService9createKeyEPKNS_13UnicodeStringER10UErrorCode_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_6810UnicodeSet12containsSomeERKS0__nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
@@ -3894,10 +3886,6 @@ int APS5_VABI sceIcuLegacyUnknown_ZsTMAjX6Vk0_nid_no_patch() {
 }
 APS5_EXPORT("ZsTMAjX6Vk0", sceIcuLegacyUnknown_ZsTMAjX6Vk0_nid_no_patch);
 
-int APS5_VABI _ZN6icu_6810UnicodeSet8fromUSetEPK4USet_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
 int APS5_VABI sceIcuLegacyUnknown_ZzJE4xyTIxY_nid_no_patch() {
     NotImplemented_nid_no_patch(__func__);
 }
@@ -4277,10 +4265,6 @@ int APS5_VABI _ZN6icu_689ErrorCodeD2Ev_nid_postfix() {
 }
 
 int APS5_VABI _ZN6icu_689BytesTrie8nextImplEPKhi_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_6818UnicodeSetIterator12getCodepointEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
@@ -4701,10 +4685,6 @@ int APS5_VABI sceIcuLegacyUnknown_hWOaeNUMlIY_nid_no_patch() {
 APS5_EXPORT("hWOaeNUMlIY", sceIcuLegacyUnknown_hWOaeNUMlIY_nid_no_patch);
 
 int APS5_VABI utrace_entry_nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZNK6icu_6818UnicodeSetIterator8isStringEv_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
@@ -6504,10 +6484,6 @@ int APS5_VABI _ZN6icu_687UVectorneERKS0__nid_postfix() {
 }
 
 int APS5_VABI _ZN6icu_6811ICU_Utility12appendToRuleERNS_13UnicodeStringEiaaS2__nid_postfix() {
-    NotImplemented_nid_no_patch(__func__);
-}
-
-int APS5_VABI _ZN6icu_6810UnicodeSet8fromUSetEP4USet_nid_postfix() {
     NotImplemented_nid_no_patch(__func__);
 }
 
